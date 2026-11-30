@@ -1,35 +1,46 @@
-name: Deploy to reseller hosting
+name: Laravel release checks
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: production-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, gd, zip, pdo_sqlite
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: production-app/package-lock.json
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php -d memory_limit=512M vendor/bin/phpunit --no-coverage
+      - run: npm ci && npm run build
+
+  hosting-connection:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Deploy over FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          protocol: ftps
-          server: ${{ secrets.DEPLOY_FTPS_HOST }}
-          username: ${{ secrets.DEPLOY_FTPS_USERNAME }}
-          password: ${{ secrets.DEPLOY_FTPS_PASSWORD }}
-          port: ${{ vars.DEPLOY_FTPS_PORT || 21 }}
-          server-dir: ./
-          local-dir: ./
-          exclude: |
-            **/.git*/**
-            **/.github/**
-            **/.codex/**
-            **/.vscode/**
-            **/.env*
-            **/README.md
+      - name: Check encrypted FTP login (read only)
+        env:
+          FTP_HOST: ${{ secrets.DEPLOY_FTPS_HOST }}
+          FTP_USER: ${{ secrets.DEPLOY_FTPS_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.DEPLOY_FTPS_PASSWORD }}
+          FTP_PORT: ${{ vars.DEPLOY_FTPS_PORT || '21' }}
+        run: |
+          test -n "$FTP_HOST" && test -n "$FTP_USER" && test -n "$FTP_PASSWORD"
+          curl --fail --silent --show-error --ssl-reqd --max-time 30 \
+            --user "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST:$FTP_PORT/" --output /dev/null
+          echo 'Encrypted FTP login succeeded.'
