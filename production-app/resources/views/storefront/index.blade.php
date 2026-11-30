@@ -1,9 +1,72 @@
 @extends('layouts.storefront')
+
 @section('content')
-<section class="store-hero"><div><p class="store-eyebrow">GOUJI SHOPPING CENTRE · LILONGWE</p><h1>Find your <em>everyday</em> shine.</h1><p>Explore clothes, shoes, fragrances and more, then enquire on WhatsApp.</p><a class="store-button" href="#shop">Browse products</a></div><img src="{{ asset('brand/shop-front.webp') }}" alt="The Dee Kay Cee shop at Gouji Shopping Centre" fetchpriority="high"></section>
-<section class="store-section" id="shop"><h2>Find your next favourite.</h2><div class="store-grid">
-@forelse($products as $product)
-    <article class="store-card"><a href="{{ route('storefront.product', $product->slug) }}"><div class="store-card-media">@if($product->images->first())<img loading="lazy" src="{{ Storage::disk('public')->url($product->images->first()->path) }}" alt="{{ $product->images->first()->alt_text ?? $product->name }}">@else<span>Photo coming soon</span>@endif<span class="stock-badge">{{ $product->available_stock > 0 ? 'In stock' : 'Out of stock' }}</span></div><h3>{{ $product->name }}</h3></a><p class="store-price">MWK {{ number_format($product->price_mwk) }}</p></article>
-@empty <p>Our collection is being prepared. Please check back soon.</p> @endforelse
-</div></section><section class="store-section" id="shipping"><h2>Shopping &amp; shipping</h2><p>Ask us about custom orders and delivery arrangements across Malawi.</p></section>
+<section class="store-hero">
+    <div>
+        <p class="store-eyebrow">GOUJI SHOPPING CENTRE · LILONGWE</p>
+        <h1>Find your <em>everyday</em> shine.</h1>
+        <p>Explore clothes, shoes, fragrances and more, then enquire on WhatsApp.</p>
+        <a class="store-button" href="#shop">Browse products</a>
+    </div>
+    <img src="{{ asset('brand/shop-front.webp') }}" alt="The Dee Kay Cee shop at Gouji Shopping Centre" fetchpriority="high">
+</section>
+
+<section class="store-section" id="shop" aria-labelledby="shop-heading">
+    <div class="shop-heading">
+        <div><p class="store-eyebrow">SHOP THE COLLECTION</p><h2 id="shop-heading">Find your next favourite.</h2></div>
+        <p>Browse the current collection, then ask us to reserve or confirm your size.</p>
+    </div>
+    @if($products->isNotEmpty())
+        <div class="shop-controls" data-shop-controls>
+            <label class="shop-search">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <span class="sr-only">Search products</span>
+                <input type="search" data-shop-search placeholder="Search dresses, boots..." autocomplete="off">
+            </label>
+            <div class="shop-filters" role="group" aria-label="Filter products by category">
+                <button type="button" class="shop-filter is-active" data-category="all" aria-pressed="true">All</button>
+                @foreach($products->pluck('category')->filter()->unique('id')->sortBy('name') as $category)
+                    <button type="button" class="shop-filter" data-category="{{ $category->id }}" aria-pressed="false">{{ $category->name }}</button>
+                @endforeach
+            </div>
+        </div>
+        <div class="store-grid" data-shop-grid>
+            @foreach($products as $product)
+                <article class="store-card" data-product-card data-category="{{ $product->category_id }}" data-search="{{ mb_strtolower($product->name.' '.($product->category?->name ?? '').' '.($product->description ?? '')) }}">
+                    <a href="{{ route('storefront.product', $product->slug) }}">
+                        <div class="store-card-media">
+                            @if($product->images->first())
+                                <img loading="lazy" src="{{ Storage::disk('public')->url($product->images->first()->path) }}" alt="{{ $product->images->first()->alt_text ?? $product->name }}">
+                            @else
+                                <span>Photo coming soon</span>
+                            @endif
+                            <span class="stock-badge">{{ $product->available_stock > 0 ? 'In stock' : 'Out of stock' }}</span>
+                        </div>
+                        <h3>{{ $product->name }}</h3>
+                    </a>
+                    <p class="store-price">MWK {{ number_format($product->price_mwk) }}</p>
+                </article>
+            @endforeach
+        </div>
+        <p class="shop-empty" data-shop-empty role="status" hidden>No products match your search. Try another search or category.</p>
+    @else
+        <p class="shop-empty">Our collection is being prepared. Please check back soon.</p>
+    @endif
+</section>
+
+<section class="shipping-section" id="shipping" aria-labelledby="shipping-heading">
+    <div class="shipping-intro">
+        <p class="store-eyebrow">DEE KAY CEE SHOPPING &amp; SHIPPING</p>
+        <h2 id="shipping-heading">Bring your next order home.</h2>
+        <p>Need something from China? We help you place custom orders and arrange delivery to Malawi.</p>
+        <a class="shipping-cta" href="https://wa.me/265888068487?text={{ urlencode('Hello Dee Kay Cee, I would like to ask about shipping from China.') }}" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Ask about shipping</a>
+    </div>
+    <div class="shipping-panel">
+        <div class="shipping-panel-heading"><span>HOW IT WORKS</span><span class="shipping-badge">Malawi-wide</span></div>
+        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span><div><strong>Tell us what you need</strong><p>Share the item, quantity and any details with us.</p></div></div>
+        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="landmark" aria-hidden="true"></i></span><div><strong>Choose your payment</strong><p>Bank transfer or mobile money, upon arrangement.</p></div></div>
+        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="truck" aria-hidden="true"></i></span><div><strong>We arrange delivery</strong><p>We deliver anywhere within Malawi upon arrangement.</p></div></div>
+        <p class="shipping-foot">Ask us for updates on your order.</p>
+    </div>
+</section>
 @endsection
