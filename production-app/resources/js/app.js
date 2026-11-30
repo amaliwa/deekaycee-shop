@@ -14,9 +14,9 @@ if (themeButton) {
     });
 }
 
-import { createIcons, Search, MessageCircle, Landmark, Truck } from 'lucide';
+import { createIcons, Search, MessageCircle, Landmark, Truck, Check } from 'lucide';
 
-createIcons({ icons: { Search, MessageCircle, Landmark, Truck } });
+createIcons({ icons: { Search, MessageCircle, Landmark, Truck, Check } });
 
 const shopControls = document.querySelector('[data-shop-controls]');
 if (shopControls) {

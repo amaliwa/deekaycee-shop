@@ -1,7 +1,7 @@
 @extends('layouts.storefront')
 
 @section('content')
-<section class="store-hero">
+<section class="store-hero" id="new-in">
     <div>
         <p class="store-eyebrow">GOUJI SHOPPING CENTRE · LILONGWE</p>
         <h1>Find your <em>everyday</em> shine.</h1>
@@ -9,6 +9,13 @@
         <a class="store-button" href="#shop">Browse products</a>
     </div>
     <img src="{{ asset('brand/shop-front.webp') }}" alt="The Dee Kay Cee shop at Gouji Shopping Centre" fetchpriority="high">
+</section>
+
+<section class="store-benefits" aria-label="Store benefits">
+    <span><i data-lucide="check" aria-hidden="true"></i> Availability updates</span>
+    <span><i data-lucide="check" aria-hidden="true"></i> Personal service</span>
+    <span><i data-lucide="check" aria-hidden="true"></i> Easy WhatsApp enquiry</span>
+    <span><i data-lucide="check" aria-hidden="true"></i> Malawi-wide delivery</span>
 </section>
 
 <section class="store-section" id="shop" aria-labelledby="shop-heading">
@@ -68,5 +75,9 @@
         <div class="shipping-step"><span class="shipping-icon"><i data-lucide="truck" aria-hidden="true"></i></span><div><strong>We arrange delivery</strong><p>We deliver anywhere within Malawi upon arrangement.</p></div></div>
         <p class="shipping-foot">Ask us for updates on your order.</p>
     </div>
+</section>
+<section class="store-section store-story" id="about">
+    <div><p class="store-eyebrow">THE DEE KAY CEE WAY</p><h2>Come for the look.<br><em>Stay for the feeling.</em></h2></div>
+    <p>We believe shopping should feel personal. Find us at Gouji Shopping Centre, Shop 2A, Area 49, Lilongwe. For delivery or product questions, message us on WhatsApp.</p>
 </section>
 @endsection
