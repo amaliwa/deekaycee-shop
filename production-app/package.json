@@ -17,6 +17,7 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
+        "flag-icons": "^7.6.0",
         "lucide": "^1.82.0"
     }
 }

@@ -5,22 +5,22 @@
     <div>
         <p class="store-eyebrow">GOUJI SHOPPING CENTRE · LILONGWE</p>
         <h1>Find your <em>everyday</em> shine.</h1>
-        <p>Explore clothes, shoes, fragrances and more, then enquire on WhatsApp.</p>
+        <p data-en="Clothes, shoes, cosmetics, perfumes and accessories—curated for your everyday. Explore online, check availability and enquire before you visit our shop." data-ny="Zovala, nsapato, zodzikongoletsera, mafuta onunkhira ndi zinthu zina—zosankhidwa kwa inu. Yang'anani pa intaneti, onani zomwe zilipo ndi kutifunsa musanabwere ku shopu.">Clothes, shoes, cosmetics, perfumes and accessories—curated for your everyday. Explore online, check availability and enquire before you visit our shop.</p>
         <a class="store-button" href="#shop">Browse products</a>
     </div>
-    <img src="{{ asset('brand/shop-front.webp') }}" alt="The Dee Kay Cee shop at Gouji Shopping Centre" fetchpriority="high">
+    <figure class="store-hero-photo"><img src="{{ asset('brand/shop-front.webp') }}" alt="The Dee Kay Cee shop at Gouji Shopping Centre" fetchpriority="high"><figcaption>SHOP 2A · GOUJI SHOPPING CENTRE</figcaption></figure>
 </section>
 
 <section class="store-benefits" aria-label="Store benefits">
-    <span><i data-lucide="check" aria-hidden="true"></i> Availability updates</span>
-    <span><i data-lucide="check" aria-hidden="true"></i> Personal service</span>
-    <span><i data-lucide="check" aria-hidden="true"></i> Easy WhatsApp enquiry</span>
-    <span><i data-lucide="check" aria-hidden="true"></i> Malawi-wide delivery</span>
+    <span><i data-lucide="check" aria-hidden="true"></i> Real-time availability</span>
+    <span><i data-lucide="sparkles" aria-hidden="true"></i> Personal service</span>
+    <span><i data-lucide="message-circle" aria-hidden="true"></i> Easy WhatsApp enquiry</span>
+    <span><i data-lucide="truck" aria-hidden="true"></i> Malawi-wide delivery</span>
 </section>
 
 <section class="store-section" id="shop" aria-labelledby="shop-heading">
     <div class="shop-heading">
-        <div><p class="store-eyebrow">SHOP THE COLLECTION</p><h2 id="shop-heading">Find your next favourite.</h2></div>
+        <div><p class="store-eyebrow">THE EDIT</p><h2 id="shop-heading">Find your next favourite.</h2></div>
         <p>Browse the current collection, then ask us to reserve or confirm your size.</p>
     </div>
     @if($products->isNotEmpty())
@@ -63,15 +63,15 @@
 
 <section class="shipping-section" id="shipping" aria-labelledby="shipping-heading">
     <div class="shipping-intro">
-        <p class="store-eyebrow">DEE KAY CEE SHOPPING &amp; SHIPPING</p>
+        <p class="store-eyebrow">DKC SHOPPING &amp; SHIPPING</p>
         <h2 id="shipping-heading">Bring your next order home.</h2>
-        <p>Need something from China? We help you place custom orders and arrange delivery to Malawi.</p>
-        <a class="shipping-cta" href="https://wa.me/265888068487?text={{ urlencode('Hello Dee Kay Cee, I would like to ask about shipping from China.') }}" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Ask about shipping</a>
+        <p>Need something from China? We help you place custom orders, arrange delivery to Malawi and keep the process clear from enquiry to arrival.</p>
+        <a class="shipping-cta" href="https://wa.me/265888068487?text={{ urlencode('Hello Dee Kay Cee, I would like to ask about shipping from China.') }}" target="_blank" rel="noopener">Ask about shipping</a>
     </div>
     <div class="shipping-panel">
         <div class="shipping-panel-heading"><span>HOW IT WORKS</span><span class="shipping-badge">Malawi-wide</span></div>
-        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span><div><strong>Tell us what you need</strong><p>Share the item, quantity and any details with us.</p></div></div>
-        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="landmark" aria-hidden="true"></i></span><div><strong>Choose your payment</strong><p>Bank transfer or mobile money, upon arrangement.</p></div></div>
+        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="monitor" aria-hidden="true"></i></span><div><strong>Tell us what you need</strong><p>Share the item, quantity and preferred finish.</p></div></div>
+        <div class="shipping-step"><span class="shipping-icon"><i data-lucide="wallet-cards" aria-hidden="true"></i></span><div><strong>Choose your payment</strong><p class="payment-label">Payment methods</p><ul class="payment-methods"><li><i data-lucide="landmark" aria-hidden="true"></i>Bank transfer</li><li><i data-lucide="smartphone" aria-hidden="true"></i>Mobile money</li></ul></div></div>
         <div class="shipping-step"><span class="shipping-icon"><i data-lucide="truck" aria-hidden="true"></i></span><div><strong>We arrange delivery</strong><p>We deliver anywhere within Malawi upon arrangement.</p></div></div>
         <p class="shipping-foot">Ask us for updates on your order.</p>
     </div>
