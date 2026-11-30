@@ -26,8 +26,8 @@ jobs:
           cache-dependency-path: production-app/package-lock.json
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: cp .env.example .env && php artisan key:generate
-      - run: php -d memory_limit=512M vendor/bin/phpunit --no-coverage
       - run: npm ci && npm run build
+      - run: php -d memory_limit=512M vendor/bin/phpunit --no-coverage
 
   hosting-connection:
     runs-on: ubuntu-latest
