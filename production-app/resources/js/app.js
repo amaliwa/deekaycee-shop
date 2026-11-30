@@ -1,5 +1,25 @@
 import { createIcons, Search, MessageCircle, Landmark, Truck, Check, Sparkles, Monitor, WalletCards, Smartphone, Moon, Sun } from 'lucide';
 
+const pageLoader = document.querySelector('[data-page-loader]');
+let pageLoaderTimer;
+window.addEventListener('pageshow', () => {
+    clearTimeout(pageLoaderTimer);
+    if (pageLoader) pageLoader.hidden = true;
+});
+document.addEventListener('click', (event) => {
+    if (!pageLoader || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin || !['http:', 'https:'].includes(destination.protocol)) return;
+    if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
+    clearTimeout(pageLoaderTimer);
+    pageLoaderTimer = setTimeout(() => {
+        pageLoader.hidden = false;
+        pageLoaderTimer = setTimeout(() => { pageLoader.hidden = true; }, 8000);
+    }, 200);
+});
+
 const icons = { Search, MessageCircle, Landmark, Truck, Check, Sparkles, Monitor, WalletCards, Smartphone, Moon, Sun };
 const themeButton = document.querySelector('.theme-toggle');
 if (themeButton) {

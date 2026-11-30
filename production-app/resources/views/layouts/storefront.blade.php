@@ -10,6 +10,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <div class="page-loader" data-page-loader role="status" aria-live="polite" hidden>
+        <img class="page-loader-light" src="{{ asset('brand/loader-burgundy.svg') }}" alt="">
+        <img class="page-loader-dark" src="{{ asset('brand/loader-light.svg') }}" alt="">
+        <span>Loading</span>
+    </div>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="store-header">
         <a href="{{ route('storefront.index') }}" class="store-brand" aria-label="Dee Kay Cee home"><img class="brand-light" src="{{ asset('brand/horizontal-traced.svg') }}" alt="Dee Kay Cee Shopping and Shipping"><img class="brand-dark" src="{{ asset('brand/horizontal-traced-dark.svg') }}" alt=""></a>

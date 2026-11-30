@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+.page-loader[hidden] { display: none; }
+.page-loader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: var(--canvas); color: var(--text); pointer-events: none; }
+.page-loader img { width: 100px; height: 110px; }
+.page-loader span { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.page-loader .page-loader-dark { display: none; }
+html[data-theme=dark] .page-loader .page-loader-light { display: none; }
+html[data-theme=dark] .page-loader .page-loader-dark { display: block; }
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
